@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151319">
+<meta name="description" content="An offline studio for composing and journalling bindrunes."><title>Bindrune Studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#151319;--panel:#1c1921;--panel2:#211c27;--board:#17141b;--ink:#f1e8db;--muted:#b5aaba;--line:#3a3242;--purple:#c9addf;--dim:#30253a;--danger:#efadbf;font:16px/1.5 system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink);border:1px solid var(--line);background:#251f2c;border-radius:8px;min-height:39px;padding:7px 11px;font-size:.875rem;white-space:nowrap;line-height:1.2}button:hover:not(:disabled){background:#352a41;border-color:#746186}button:disabled{opacity:.39;cursor:default}button[aria-pressed=true],button.primary{background:var(--dim);border-color:#785e91;color:#f2defe}button.primary{background:#c7a9dc;color:#211729;border-color:#c7a9dc;font-weight:650}button.primary:hover:not(:disabled){background:#dfc0ef;color:#211729}button.danger{color:var(--danger)}a{color:var(--purple)}:focus-visible{outline:2px solid #e6c5ff;outline-offset:3px}[hidden]{display:none!important}input:not([type=checkbox],[type=range],[type=file]),textarea{width:100%;border-radius:7px;border:1px solid var(--line);padding:8px 9px;color:var(--ink);background:#18151d;min-height:39px}textarea{display:block;resize:vertical;margin:6px 0 15px}button,input,textarea{touch-action:manipulation}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500}h2{font-size:1.52rem;line-height:1.2}h3{font-size:.9rem;font-weight:640}.top{display:flex;min-height:83px;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,2.25vw,34px);border-bottom:1px solid var(--line);background:#1b1720}.brand,.topactions,.group,.sectionhead{display:flex;align-items:center;gap:8px}.brand{gap:12px}.brand svg{width:39px;height:39px;border-radius:10px;border:1px solid #654f72;background:#2a2133;padding:5px;fill:none;stroke:var(--purple);stroke-width:1.55}.brand h1{font-size:clamp(1.26rem,2.45vw,1.9rem);line-height:1.02;white-space:nowrap}.brand h1 span{color:var(--purple)}.brand small,.eyebrow{font-size:.74rem;letter-spacing:.13em;color:var(--purple);font-weight:650}.brand small{font-size:.62rem}.saved{font-size:.76rem;color:var(--muted);margin-right:6px}.saved:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#a3b6a0;margin-right:7px;vertical-align:2px}.saved.failed:before{background:var(--danger)}.layout{display:grid;grid-template-columns:minmax(222px,260px) minmax(360px,1fr) minmax(245px,290px);gap:0;max-width:1800px;margin:auto;min-height:calc(100dvh - 83px)}.library,.inspector,.center{min-width:0;padding:clamp(13px,1.75vw,24px)}.library,.inspector{background:var(--panel)}.library{border-right:1px solid var(--line)}.inspector{border-left:1px solid var(--line)}.eyebrow{margin-bottom:7px}.muted{color:var(--muted);font-size:.875rem}.intro{margin:8px 0 14px}.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}.rune{min-width:0;min-height:62px;padding:5px 1px;background:#231e2a;display:grid;place-content:center;gap:3px;font-size:.7rem;color:#d8cbde}.rune svg{display:block;width:29px;height:30px;margin:auto;fill:none;stroke:#e9ddcf;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.rune:last-child{margin:0}.source{margin-top:15px;font-size:.8rem;color:var(--muted)}.source summary{cursor:pointer}.source p{margin-top:9px}.sampleBlock{margin-top:13px}.sampleBlock button{width:100%}.docline{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:13px}.docline h2{overflow-wrap:anywhere}.board{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px}.tools .spacer{flex:1}.tools button{padding:6px 8px;min-height:36px}.drawing{position:relative;background:radial-gradient(ellipse at center,#201927,#141219 80%);border-block:1px solid var(--line);height:clamp(400px,64vh,860px);min-width:0}.drawing svg#stage{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.drawing svg#stage:focus-visible{outline-offset:-4px}.empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;display:grid;justify-items:center;text-align:center;gap:9px;width:min(280px, 88%);color:var(--muted)}.empty svg{width:55px;fill:none;stroke:#ac8cbd;stroke-width:1.2}.empty strong{font:1.28rem Georgia,serif;color:var(--ink)}.empty span{font-size:.85rem}.empty button{display:none;pointer-events:auto}.boardfoot{padding:7px 9px;display:flex;gap:6px;align-items:center;justify-content:space-between}.boardfoot>span,.footnote{font-size:.78rem;color:var(--muted)}.zoom button{min-width:34px;padding:5px 8px;min-height:34px}.footnote{margin-top:10px}.footnote span{color:var(--purple)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:15px 0}.sectionhead{justify-content:space-between;margin:6px 0}.layers{display:grid;gap:5px;max-height:235px;overflow:auto}.row{display:flex;gap:4px;align-items:center;min-width:0}.row .name{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0}.row .mini{width:39px;flex-shrink:0;padding:0}.props,.runecard{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.propgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.propgrid label{display:grid;gap:3px;font-size:.83rem;min-width:0}.propgrid input{min-width:0}.propgrid input[type=color]{padding:4px}.propactions{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}.propactions button{min-height:34px}.runecard{font-size:.85rem}.runecard h3{color:var(--purple)}.runecard p{margin-top:6px;color:var(--muted)}.runecard strong{color:var(--ink);font-weight:600}.mobileNav{display:none}dialog{color:var(--ink);background:var(--panel);border:1px solid #6a5876;border-radius:13px;width:min(550px,calc(100% - 24px));max-height:86dvh;padding:17px;overflow:auto}dialog::backdrop{background:#0c0a10b8}.dialogtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.dialogrow{display:flex;gap:6px;align-items:center;margin:6px 0}.dialogrow .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}.dialogactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.dialogrow button{padding-inline:8px}#toast{position:fixed;bottom:12px;left:50%;z-index:20;transform:translateX(-50%);max-width:calc(100% - 24px);border-radius:8px;background:#392b44;color:#fff1fd;pointer-events:none;padding:7px 12px;box-shadow:0 2px 16px #0007;font-size:.88rem}#toast:empty{display:none}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:975px){.layout{grid-template-columns:minmax(190px,220px) minmax(330px,1fr) minmax(215px,240px)}.library,.inspector,.center{padding:12px}}
+@media(max-width:779px){.top{min-height:68px;position:sticky;top:0;z-index:3}.topactions{gap:5px}.saved{display:none}.layout{display:block;min-height:0;padding-bottom:66px}.library,.inspector{border:0}.layout>aside,.layout>.center{display:none}.layout> .phoneActive{display:block}.mobileNav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:7px 12px max(7px,env(safe-area-inset-bottom));background:#1c1722;border-top:1px solid var(--line)}.mobileNav button,.tools button,.row button{min-height:43px}.center{padding:10px}.drawing{height:clamp(275px,calc(100dvh - 304px),650px)}.rune{min-height:69px;font-size:.82rem}.palette{grid-template-columns:repeat(auto-fit,minmax(69px,1fr))}.boardfoot>span{font-size:.73rem}.empty button{display:inline-block}.empty{gap:6px}.footnote{margin-top:6px}.zoom{gap:3px}.boardfoot{padding:5px}.tools{gap:4px;padding:5px}.tools button{padding-inline:7px}.tools .spacer{display:none}#toast{bottom:67px}}
+@media(max-width:370px){.brand small{display:none}.brand{gap:5px}.brand svg{width:31px;height:31px}.top{padding-inline:8px}.tools button{padding-inline:5px}.zoom button{padding-inline:5px}}
+
+</style>
+</head><body>
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4v28M9 14l9-10 9 10M10 18l8 8 8-8M10 32l16-16"/></svg><div><h1>Bindrune <span>Studio</span></h1><small>ELDER FUTHARK WORKSPACE</small></div></div>
+ <div class="topactions"><span class="saved" id="saved" role="status">Stored on this device</span><button id="projects" title="Manage designs">Projects</button><button class="primary" id="exports">Export</button></div>
+</header>
+<main class="layout">
+ <aside class="library" id="library">
+  <div class="eyebrow">01 / LIBRARY</div><h2>Rune library</h2><p class="muted intro">Choose a stave to add it to the canvas.</p>
+  <label class="sr" for="search">Find a rune</label><input id="search" type="search" placeholder="Find a rune…" autocomplete="off">
+  <div id="palette" class="palette"></div>
+  <div class="sampleBlock"><button id="sample">Open example design</button></div>
+  <details class="source"><summary>Historical notes &amp; sources</summary><p>These 24 signs formed an early Germanic writing system. The names shown are conventional reconstructions, informed by later rune names and poems. Some are disputed. The modern prompts are for personal practice, not claims about ancient usage. Stave forms varied; these are single editable vector interpretations.</p><p><a target="_blank" rel="noopener noreferrer" href="https://natmus.dk/historisk-viden/temaer/runer/runernes-navne/">National Museum of Denmark: rune names</a><br><a target="_blank" rel="noopener noreferrer" href="https://nors.ku.dk/english/research/runes/">University of Copenhagen: runology</a></p></details>
+ </aside>
+ <section class="center" id="workspace" aria-label="Editor workspace">
+  <div class="docline"><div><div class="eyebrow">02 / WORKSPACE</div><h2 id="activeTitle">Untitled design</h2></div><div class="group"><button id="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button id="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button></div></div>
+  <div class="board">
+   <div class="tools" aria-label="Drawing tools">
+    <button data-tool="select" aria-pressed="true" title="Select and move (V)">Select</button>
+    <button data-tool="pen" aria-pressed="false" title="Freehand (P)">Pen</button>
+    <button data-tool="line" aria-pressed="false" title="Straight line (L)">Line</button>
+    <button data-tool="pan" aria-pressed="false" title="Pan (H)">Pan</button>
+    <span class="spacer"></span><button id="grid" aria-pressed="true">Grid</button><button id="snap" aria-pressed="false">Snap</button><button id="align" aria-pressed="true">Guides</button>
+   </div>
+   <div id="drawing" class="drawing">
+    <svg id="stage" aria-label="Bindrune drawing canvas" tabindex="0" xmlns="http://www.w3.org/2000/svg">
+     <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.15" fill="#504557"/><circle cx="20" cy="0" r="1.15" fill="#504557"/><circle cx="0" cy="20" r="1.15" fill="#504557"/><circle cx="20" cy="20" r="1.15" fill="#504557"/></pattern></defs>
+     <rect id="gridArea" fill="url(#dots)" pointer-events="none"/><g id="art"></g><g id="overlay" pointer-events="none"></g>
+    </svg>
+    <div id="empty" class="empty"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22"/><path d="M26 12v28m-9-17 9-11 9 11m-15 9 6 6 6-6"/></svg><strong>A blank stave awaits</strong><span>Add a rune from the library or draw your own.</span><button id="mobileAdd">Browse runes</button></div>
+   </div>
+   <div class="boardfoot"><span id="modeHint">Select and drag to move a layer.</span><div class="group zoom"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomReset" aria-label="Reset zoom and pan">100%</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
+  </div>
+  <div class="footnote"><span>᛫</span> Your strokes, layers and journal stay in this browser.</div>
+ </section>
+ <aside class="inspector" id="details">
+  <div class="eyebrow">03 / DESIGN</div><h2>Design details</h2>
+  <div class="tabs" aria-label="Design panels"><button id="layersTab" aria-pressed="true">Layers</button><button id="journalTab" aria-pressed="false">Journal</button></div>
+  <section id="layersPanel">
+   <div class="sectionhead"><h3>Layer stack</h3><span id="count" class="muted"></span></div><div id="layers" class="layers"></div>
+   <div id="prop" class="props"></div>
+  </section>
+  <section id="journalPanel" hidden>
+   <p class="muted">An intention journal for this design only.</p>
+   <label>Purpose<textarea id="purpose" rows="3" maxlength="12000" placeholder="What are you making this for?"></textarea></label>
+   <label>Symbolism<textarea id="symbolism" rows="3" maxlength="12000" placeholder="What do the shapes and layers signify?"></textarea></label>
+   <label>Personal associations<textarea id="associations" rows="4" maxlength="12000" placeholder="What does it mean to you?"></textarea></label>
+  </section>
+  <section id="runeInfo" class="runecard"></section>
+ </aside>
+</main>
+<nav class="mobileNav" aria-label="Studio panels"><button data-panel="library">Runes</button><button data-panel="workspace" aria-pressed="true">Canvas</button><button data-panel="details">Design</button></nav>
+<dialog id="dialog"><div class="dialogtop"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close dialog">Close</button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="file" hidden accept=".json,application/json">
+<div id="toast" aria-live="polite"></div>
+<script>
+/* Common reconstructed names; geometry uses one stylised form per rune. */
+const RUNES = [
+['Fehu','ᚠ','f','Cattle, wealth','Resources · stewardship','M-24 51V-51 M-24-28L27-51 M-24-1L27-24'],
+['Uruz','ᚢ','u','Aurochs in the Old English tradition; later Norse glosses differ','Stamina · grounded strength','M-28 51V-51L28-12V51'],
+['Thurisaz','ᚦ','þ','Giant or heath-being in Norse tradition; thorn in Old English','Boundaries · challenge','M-23 51V-51 M-23-32L28-4L-23 25'],
+['Ansuz','ᚨ','a','A god, one of the Æsir','Communication · inspiration','M-23 51V-51L28-23 M-23-22L28 6'],
+['Raidho','ᚱ','r','Riding or a journey by carriage','Direction · movement','M-25 51V-51L25-29L-25-4L29 51'],
+['Kenaz','ᚲ','k','Sore or ulcer in Norse tradition; torch in the Old English descendant','Insight · making','M28-44L-27 0L28 44'],
+['Gebo','ᚷ','g','Gift','Reciprocity · generosity','M-30-48L30 48 M30-48L-30 48'],
+['Wunjo','ᚹ','w','Joy','Belonging · delight','M-24 51V-51L27-26L-24 0'],
+['Hagalaz','ᚺ','h','Hail','Disruption · change','M-28-51V51 M28-51V51 M-28-22L28 22'],
+['Nauthiz','ᚾ','n','Need, hardship or constraint','Necessity · patience','M0-51V51 M-34 20L34-20'],
+['Isaz','ᛁ','i','Ice','Stillness · pause','M0-51V51'],
+['Jera','ᛃ','j','Year; seasonal cycle','Harvest · timing','M-2-50L-30-16L-2 12 M2-12L30 16L2 50'],
+['Eihwaz','ᛇ','ï','Yew; the sound value is debated','Endurance · transition','M-27-27L0-51V51L27 27'],
+['Perthro','ᛈ','p','Uncertain. A gaming piece or vessel is conjectural','Mystery · chance','M-25-51V51 M27-51L0-23L-25-23 M27 51L0 23L-25 23'],
+['Algiz','ᛉ','z','Uncertain; elk is one proposed name gloss','Protection · alertness','M0 51V-51 M-32-44L0-9L32-44'],
+['Sowilo','ᛊ','s','Sun','Clarity · vitality','M22-51L-23-16L22 16L-22 51'],
+['Tiwaz','ᛏ','t','Týr, the god','Courage · principle','M0 51V-51 M-33-15L0-51L33-15'],
+['Berkano','ᛒ','b','Birch','Growth · renewal','M-25 51V-51L27-26L-25 0L27 26L-25 51'],
+['Ehwaz','ᛖ','e','Horse','Trust · cooperation','M-32 51V-51L0-8L32-51V51'],
+['Mannaz','ᛗ','m','Human being, person','Identity · community','M-32 51V-51L32 8 M32 51V-51L-32 8'],
+['Laguz','ᛚ','l','Water or liquid is a common reconstruction; the original name is debated','Flow · intuition','M-25 51V-51L28-12'],
+['Ingwaz','ᛜ','ŋ','Ing, a name associated with a mythic figure','Potential · gestation','M0-45L31 0L0 45L-31 0Z'],
+['Dagaz','ᛞ','d','Day','Perspective · breakthrough','M-32-49V49L32-49V49Z'],
+['Othala','ᛟ','o','Inheritance, inherited property','Home · ancestry','M-32 51L29-11L0-48L-29-11L32 51']
+];
+
+const NS='http://www.w3.org/2000/svg', IVORY='#f1e8db', KEY='bindrune-studio.designs.v1';
+const copy = o => JSON.parse(JSON.stringify(o));
+const cap = (v,a,b) => Math.max(a,Math.min(b,v));
+const num = (x, def, a, b) => typeof x==='number' && Number.isFinite(x) ? cap(x,a,b) : def;
+const round = x => Math.round(x*100)/100;
+const uid = () => (globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+const cleanText = (v,n) => typeof v==='string' ? v.slice(0,n) : '';
+const validColor = x => typeof x==='string' && /^#[a-fA-F0-9]{6}$/.test(x);
+const fresh = name => ({id:uid(),name:name||'Untitled design',journal:{purpose:'',symbolism:'',associations:''},layers:[]});
+const layer = (type, more={}) => ({id:uid(),type,x:0,y:0,angle:0,scale:1,mirror:false,mirrorY:false,color:IVORY,width:6,visible:true,locked:false,...more});
+function validateDesign(raw){
+ if(!raw || typeof raw!=='object' || !Array.isArray(raw.layers) || raw.layers.length>300) throw Error('That is not a supported Bindrune Studio design.');
+ const d=fresh(cleanText(raw.name,90).trim()); const ids=new Set();
+ if(typeof raw.id==='string' && /^[a-zA-Z0-9-]{1,90}$/.test(raw.id))d.id=raw.id;
+ for(const k in d.journal)d.journal[k]=cleanText(raw.journal?.[k],12000);
+ let points=0;
+ d.layers=raw.layers.map(v=>{
+  if(!v || !['rune','line','pen'].includes(v.type))throw Error('A project layer is not supported.');
+  const z=layer(v.type);
+  if(typeof v.id==='string' && /^[a-zA-Z0-9-]{1,90}$/.test(v.id) && !ids.has(v.id))z.id=v.id;
+  ids.add(z.id);
+  Object.assign(z,{x:num(v.x,0,-20000,20000),y:num(v.y,0,-20000,20000),angle:num(v.angle,0,-360,360),scale:num(v.scale,1,.1,10),width:num(v.width,6,1,30),color:validColor(v.color)?v.color:IVORY,visible:v.visible!==false,locked:v.locked===true,mirror:v.mirror===true,mirrorY:v.mirrorY===true});
+  if(z.type==='rune'){
+   if(!Number.isInteger(v.rune) || !RUNES[v.rune])throw Error('An unknown rune was found.');
+   z.rune=v.rune;
+  }else{
+   if(!Array.isArray(v.points) || v.points.length<2 || v.points.length>5000 || (points+=v.points.length)>95000)throw Error('A stroke has invalid or excessive points.');
+   z.points=v.points.map(p=>{
+    if(!Array.isArray(p)||p.length!==2||p.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('A stroke contains invalid coordinates.');
+    return p.map(v=>cap(v,-40000,40000));
+   });
+  }
+  return z;
+ });
+ return d;
+}
+function projectJSON(d){return JSON.stringify({format:'bindrune-studio',version:1,design:d},null,2);}
+function readProject(s){
+ const p=JSON.parse(s);
+ if(p?.format!=='bindrune-studio'||p.version!==1)throw Error('Choose a Bindrune Studio v1 project file.');
+ const d=validateDesign(p.design);d.id=uid();return d;
+}
+function readShelf(raw){
+ const s=JSON.parse(raw);if(!s || !Array.isArray(s.designs)||!s.designs.length||s.designs.length>180)throw Error('Invalid design library.');
+ const list=s.designs.map(validateDesign);const active=list.some(x=>x.id===s.active)?s.active:list[0].id;
+ return {designs:list,active};
+}
+function shape(z){
+ if(z.type==='rune') return RUNES[z.rune][5];
+ return z.points.map((p,i)=>(i?'L':'M')+round(p[0])+' '+round(p[1])).join('');
+}
+const xform = z => 'translate('+round(z.x)+' '+round(z.y)+') rotate('+round(z.angle)+') scale('+round(z.scale*(z.mirror?-1:1))+' '+round(z.scale*(z.mirrorY?-1:1))+')';
+function label(z){return z.type==='rune'?RUNES[z.rune][0]:z.type==='line'?'Straight line':'Freehand stroke';}
+function layerBounds(z){
+ const pts=z.type==='rune'?[[-36,-52],[-36,52],[36,-52],[36,52]]:z.points;
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ const a=z.angle*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+ for(const p of pts){
+  const u=p[0]*z.scale*(z.mirror?-1:1), v=p[1]*z.scale*(z.mirrorY?-1:1);
+  const x=z.x+u*c-v*s,y=z.y+u*s+v*c;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+ }
+ const p=z.width*z.scale/2;return [x0-p,y0-p,x1+p,y1+p];
+}
+function bounds(list){
+ if(!list.length) return null;
+ const b=list.map(layerBounds);return [Math.min(...b.map(x=>x[0])),Math.min(...b.map(x=>x[1])),Math.max(...b.map(x=>x[2])),Math.max(...b.map(x=>x[3]))];
+}
+function makeSVG(d){
+ const show=d.layers.filter(z=>z.visible), b=bounds(show);
+ if(!b)throw Error('Add or show a layer before exporting artwork.');
+ const pad=Math.max(8,Math.max(b[2]-b[0],b[3]-b[1])*.055);
+ const w=Math.ceil(b[2]-b[0]+2*pad),h=Math.ceil(b[3]-b[1]+2*pad);
+ const paths=show.map(z=>'<path d="'+shape(z)+'" transform="'+xform(z)+'" stroke="'+z.color+'" stroke-width="'+z.width+'"/>').join('');
+ return {w,h,svg:'<svg xmlns="'+NS+'" width="'+w+'" height="'+h+'" viewBox="'+round(b[0]-pad)+' '+round(b[1]-pad)+' '+w+' '+h+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'};
+}
+function snapPoint(p,on){return on?p.map(x=>Math.round(x/20)*20):p.map(round);}
+function reorder(a,i,j){if(i<0||j<0||j>=a.length||i>=a.length||i===j)return false;a.splice(j,0,a.splice(i,1)[0]);return true;}
+function changeTrail(trail,old){trail.past.push(old);if(trail.past.length>35)trail.past.shift();trail.future=[];}
+function sampleDesign(){
+ const d=fresh('Shelter & resolve');
+ d.layers=[layer('rune',{rune:14,y:-20}),layer('rune',{rune:16,y:4,scale:1.1}),layer('rune',{rune:23,y:48,scale:.58}),layer('line',{x:0,y:67,points:[[-48,0],[48,0]],width:2,color:'#c9addf'})];
+ d.journal.purpose='A reminder to protect what matters and act with resolve.';
+ d.journal.symbolism='Algiz, Tiwaz and Othala overlap along a shared stave. These associations are modern, not a historical reconstruction.';
+ d.journal.associations='What feels like shelter to me?';
+ return d;
+}
+
+'use strict';
+const OFFLINE_DOCUMENT = document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const html=(tag,t,c)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(c)e.className=c;return e;};
+function svgEl(tag,attrs={},to){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(to)to.append(e);return e;}
+function button(t,fn,config={}){const e=html('button',t,config.className);e.type='button';e.disabled=!!config.disabled;if(config.title){e.title=config.title;e.setAttribute('aria-label',config.title);}if(config.pressed!=null)e.setAttribute('aria-pressed',config.pressed);e.addEventListener('click',fn);return e;}
+const first=fresh();
+let shelf={designs:[first],active:first.id}, loadWarning='', timer, toastTimer;
+try{const raw=localStorage.getItem(KEY);if(raw)shelf=readShelf(raw);}catch(e){loadWarning='Saved data could not be opened. Existing storage was left untouched.';}
+let storageSafe=!loadWarning, selected=null, tool='select', tab='layers', camera={x:0,y:0,z:1}, flags={grid:true,snap:false,align:true}, brush={color:IVORY,width:6}, recentRune=null, gesture=null, space=false, pinch=null;
+const trails=new Map(), pointers=new Map(), stage=$('stage');
+const design=()=>shelf.designs.find(x=>x.id===shelf.active);
+const active=()=>design().layers.find(x=>x.id===selected);
+const trail=()=>{if(!trails.has(shelf.active))trails.set(shelf.active,{past:[],future:[]});return trails.get(shelf.active);};
+function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3100);}
+function status(s,bad=false){$('saved').textContent=s;$('saved').classList.toggle('failed',bad);}
+function save(){
+ clearTimeout(timer);timer=null;
+ if(!storageSafe){status('Autosave unavailable',true);return;}
+ try{localStorage.setItem(KEY,JSON.stringify(shelf));status('Saved on this device');}
+ catch(e){status('Not saved · export a backup',true);toast('Browser storage is unavailable or full. Export a project backup.');}
+}
+function queueSave(){clearTimeout(timer);timer=setTimeout(save,260);}
+addEventListener('pagehide',()=>{if(timer)save();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer)save();});
+function replace(d){shelf.designs[shelf.designs.findIndex(x=>x.id===shelf.active)]=d;if(!active())selected=null;}
+function commit(old){changeTrail(trail(),old);save();render();}
+function mutate(fn){const old=copy(design());fn();if(JSON.stringify(old)!==JSON.stringify(design()))commit(old);else render();}
+function unredo(isRedo){
+ const t=trail(),from=isRedo?t.future:t.past,to=isRedo?t.past:t.future;if(!from.length)return;
+ to.push(copy(design()));replace(from.pop());save();render();
+}
+function changeProject(id){
+ if(!shelf.designs.some(d=>d.id===id))return;shelf.active=id;selected=null;recentRune=null;camera={x:0,y:0,z:1};save();render();fit();closeDialog();
+}
+function createProject(d){if(shelf.designs.length>=180){toast('Project limit reached. Export and remove a design first.');return false;}shelf.designs.unshift(d);changeProject(d.id);return true;}
+function phone(panel){
+ for(const el of document.querySelectorAll('.layout>section,.layout>aside'))el.classList.toggle('phoneActive',el.id===panel);
+ for(const b of document.querySelectorAll('[data-panel]'))b.setAttribute('aria-pressed',b.dataset.panel===panel);
+ renderBoard();
+}
+function setTool(k){tool=k;setModes();renderBoard();}
+function setModes(){
+ for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===tool);
+ for(const key of ['grid','snap','align'])$(key).setAttribute('aria-pressed',flags[key]);
+ const hint={select:'Select and drag to move a layer.',pen:'Draw directly on the canvas.',line:'Drag from one end to the other.',pan:'Drag the canvas to pan.'};
+ $('modeHint').textContent=hint[tool];
+ stage.style.cursor=tool==='pan'||space?'grab':tool==='select'?'default':'crosshair';
+}
+function drawPalette(){
+ const q=$('search').value.trim().toLowerCase(), p=$('palette');p.replaceChildren();
+ RUNES.forEach((r,i)=>{
+  if(q&&!r.slice(0,5).join(' ').toLowerCase().includes(q))return;
+  const b=button(null,()=>addRune(i),{className:'rune',title:'Add '+r[0]+' rune'});
+  const s=svgEl('svg',{viewBox:'-46 -60 92 120','aria-hidden':'true'},b);svgEl('path',{d:r[5]},s);
+  b.append(html('span',r[0]));p.append(b);
+ });
+ if(!p.children.length)p.append(html('p','No matching runes.','muted'));
+}
+function roomForLayer(){if(design().layers.length>=300){toast('Layer limit reached for this design.');return false;}return true;}
+function addRune(i){
+ if(!roomForLayer())return;
+ recentRune=i;
+ const visible=design().layers.filter(z=>z.visible).length, shift=visible?Math.min(visible,3)*14:0;
+ const at=snapPoint([camera.x+shift,camera.y+shift],flags.snap);
+ const z=layer('rune',{rune:i,x:at[0],y:at[1],...brush});
+ mutate(()=>{design().layers.push(z);selected=z.id;});setTool('select');phone('workspace');
+}
+function choose(id){selected=id;const z=active();if(z?.type==='rune')recentRune=z.rune;render();}
+function renderRune(){
+ const z=active(), i=z?.type==='rune'?z.rune:recentRune, box=$('runeInfo');box.replaceChildren();
+ if(i===null || !RUNES[i]){box.append(html('h3','Rune reference'),html('p','Add or select a rune to see its historical name and modern associations.'));return;}
+ const r=RUNES[i];box.append(html('h3',r[0]+' · '+r[1]+' · '+r[2]));
+ for(const [title,value] of [['Historical name gloss',r[3]],['Modern practice prompts',r[4]]]){
+  const p=html('p');p.append(html('strong',title+': '),document.createTextNode(value));box.append(p);
+ }
+}
+function setTab(t){tab=t;$('layersPanel').hidden=tab!=='layers';$('journalPanel').hidden=tab!=='journal';$('layersTab').setAttribute('aria-pressed',tab==='layers');$('journalTab').setAttribute('aria-pressed',tab==='journal');}
+function renderList(){
+ const el=$('layers'), top=design().layers.slice().reverse(), count=top.length;el.replaceChildren();
+ $('count').textContent=count+' '+(count===1?'layer':'layers');
+ if(!top.length){el.append(html('p','Add a rune or draw to start.','muted'));return;}
+ for(const z of top){
+  const row=html('div',null,'row');const sel=button(label(z),()=>choose(z.id),{className:'name',pressed:selected===z.id});
+  row.append(sel,button(z.visible?'◉':'○',()=>mutate(()=>z.visible=!z.visible),{className:'mini',title:(z.visible?'Hide ':'Show ')+label(z),pressed:!z.visible}),button(z.locked?'▣':'□',()=>mutate(()=>z.locked=!z.locked),{className:'mini',title:(z.locked?'Unlock ':'Lock ')+label(z),pressed:z.locked}));el.append(row);
+ }
+}
+function field(title,value,opt,fn){
+ const e=html('label',title);const i=html('input');for(const [k,v] of Object.entries(opt))i.setAttribute(k,v);
+ i.value=value;i.addEventListener('change',()=>{const v=opt.type==='number'?i.valueAsNumber:i.value;if(opt.type==='number'&&!Number.isFinite(v)){i.value=value;return;}fn(v);});e.append(i);return e;
+}
+function renderProps(){
+ const z=active(), el=$('prop');el.replaceChildren();const g=html('div',null,'propgrid');
+ el.append(html('h3',z?'Selected layer':'Brush defaults'),g);
+ const can=z&&!z.locked, set=(k,v)=>mutate(()=>z[k]=v);
+ const n=(title,k,lo,hi,step,fac=1)=>g.append(field(title,round(z[k]*fac),{type:'number',min:lo,max:hi,step,...(!can?{disabled:''}:{})},v=>set(k,cap(v,lo,hi)/fac)));
+ g.append(field('Stroke colour',z?.color||brush.color,{type:'color',...(z&&!can?{disabled:''}:{})},v=>{if(z)set('color',v);else brush.color=v;}));
+ g.append(field('Stroke width',z?.width||brush.width,{type:'number',min:1,max:30,step:1,...(z&&!can?{disabled:''}:{})},v=>{if(z)set('width',cap(v,1,30));else brush.width=cap(v,1,30);}));
+ if(!z){el.append(html('p','Used for new runes and strokes.','muted'));return;}
+ n('X position','x',-20000,20000,1);n('Y position','y',-20000,20000,1);
+ n('Rotation (°)','angle',-360,360,1);n('Size (%)','scale',10,1000,1,100);
+ const a=html('div',null,'propactions'), at=design().layers.indexOf(z);
+ a.append(button('Mirror X',()=>set('mirror',!z.mirror),{disabled:!can,pressed:z.mirror}),
+          button('Mirror Y',()=>set('mirrorY',!z.mirrorY),{disabled:!can,pressed:z.mirrorY}),
+          button('Raise',()=>mutate(()=>reorder(design().layers,at,at+1)),{disabled:!can||at>=design().layers.length-1}),
+          button('Lower',()=>mutate(()=>reorder(design().layers,at,at-1)),{disabled:!can||at<=0}),
+          button('Duplicate',()=>{if(roomForLayer())mutate(()=>{const dup=copy(z);dup.id=uid();dup.x+=12;dup.y+=12;dup.locked=false;design().layers.splice(at+1,0,dup);selected=dup.id;});}),
+          button('Delete',()=>mutate(()=>{design().layers.splice(at,1);selected=null;}),{disabled:!can,className:'danger'}));
+ el.append(a);
+}
+function viewport(){
+ const rect=stage.getBoundingClientRect(),w=(rect.width||600)/camera.z,h=(rect.height||500)/camera.z;
+ return [camera.x-w/2,camera.y-h/2,w,h];
+}
+function renderBoard(){
+ const [x,y,w,h]=viewport();stage.setAttribute('viewBox',[x,y,w,h].join(' '));
+ const grid=$('gridArea');for(const [k,v] of Object.entries({x,y,width:w,height:h}))grid.setAttribute(k,v);
+ grid.style.display=flags.grid?'':'none';
+ const art=$('art'), overlay=$('overlay');art.replaceChildren();overlay.replaceChildren();
+ if(flags.align){
+  const guide={stroke:'#80688d','stroke-width':1,'stroke-dasharray':'5 6','stroke-opacity':.40,'vector-effect':'non-scaling-stroke'};
+  svgEl('line',{x1:0,x2:0,y1:y,y2:y+h,...guide},overlay);svgEl('line',{x1:x,x2:x+w,y1:0,y2:0,...guide},overlay);
+ }
+ for(const z of design().layers){
+  if(!z.visible)continue;
+  const g=svgEl('g',{transform:xform(z),'data-layer':z.id},art);
+  const d=shape(z);
+  svgEl('path',{d,fill:'none',stroke:'transparent','stroke-width':Math.max(z.width,19/(camera.z*z.scale)),'pointer-events':'stroke','stroke-linecap':'round','stroke-linejoin':'round'},g);
+  svgEl('path',{d,fill:'none',stroke:z.color,'stroke-width':z.width,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'},g);
+ }
+ const z=active();
+ if(z?.visible&&!gesture?.drawing){
+  let [a,b,c,d]=layerBounds(z),p=6/camera.z;
+  svgEl('rect',{x:a-p,y:b-p,width:c-a+2*p,height:d-b+2*p,rx:2/camera.z,fill:'none',stroke:z.locked?'#978b9d':'#d2afe8','stroke-width':1.2,'stroke-dasharray':'5 4','vector-effect':'non-scaling-stroke'},overlay);
+ }
+ if(flags.align&&gesture?.magnet){
+  const {gx,gy}=gesture.magnet;
+  const l={stroke:'#edb8fa','stroke-width':1,'vector-effect':'non-scaling-stroke'};
+  if(gx!=null)svgEl('line',{x1:gx,x2:gx,y1:y,y2:y+h,...l},overlay);
+  if(gy!=null)svgEl('line',{x1:x,x2:x+w,y1:gy,y2:gy,...l},overlay);
+ }
+ $('empty').hidden=design().layers.some(l=>l.visible)||!!gesture;$('zoomReset').textContent=Math.round(camera.z*100)+'%';
+}
+function render(){
+ $('activeTitle').textContent=design().name;
+ for(const k of ['purpose','symbolism','associations'])if(document.activeElement!==$(k))$(k).value=design().journal[k];
+ $('undo').disabled=!trail().past.length;$('redo').disabled=!trail().future.length;
+ renderList();renderProps();renderRune();renderBoard();
+}
+function coords(px,py){
+ const r=stage.getBoundingClientRect();
+ return [camera.x+(px-r.left-r.width/2)/camera.z,camera.y+(py-r.top-r.height/2)/camera.z];
+}
+function zoomTo(value, px,py){
+ const r=stage.getBoundingClientRect();
+ px=px??r.left+r.width/2;py=py??r.top+r.height/2;
+ const [x,y]=coords(px,py);
+ camera.z=cap(value,.25,6);
+ camera.x=x-(px-r.left-r.width/2)/camera.z;camera.y=y-(py-r.top-r.height/2)/camera.z;
+ renderBoard();
+}
+function fit(){
+ const b=bounds(design().layers.filter(z=>z.visible));
+ if(!b){camera={x:0,y:0,z:1};renderBoard();return;}
+ const r=stage.getBoundingClientRect();
+ camera={x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,z:cap(Math.min((r.width||520)*.76/(b[2]-b[0]),(r.height||450)*.76/(b[3]-b[1]),2),.25,6)};
+ renderBoard();
+}
+function placement(x,y,id){
+ let [px,py]=snapPoint([x,y],flags.snap),gx=null,gy=null;
+ if(flags.align){
+  const others=design().layers.filter(z=>z.id!==id&&z.visible), threshold=8/camera.z;
+  let dx=threshold,dy=threshold;
+  for(const o of [{x:0,y:0},...others]){
+   if(Math.abs(o.x-x)<dx){gx=o.x;dx=Math.abs(o.x-x);}
+   if(Math.abs(o.y-y)<dy){gy=o.y;dy=Math.abs(o.y-y);}
+  }
+  if(gx!=null)px=gx;if(gy!=null)py=gy;
+ }
+ return {x:cap(round(px),-20000,20000),y:cap(round(py),-20000,20000),gx,gy};
+}
+function cancelGesture(){
+ if(gesture?.old)replace(gesture.old);
+ gesture=null;render();
+}
+function pair(){
+ const [a,b]=[...pointers.values()].slice(0,2);
+ return [Math.max(5,Math.hypot(a.x-b.x,a.y-b.y)),(a.x+b.x)/2,(a.y+b.y)/2];
+}
+function ptrDown(e){
+ if(e.button!==0&&e.button!==1)return;
+ if(pointers.size>=2)return;
+ const was=e.target.closest('[data-layer]')?.dataset.layer;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ try{stage.setPointerCapture(e.pointerId);}catch(_){}
+ if(pointers.size===2){
+  cancelGesture();const [gap,x,y]=pair();
+  pinch={gap,z:camera.z,anchor:coords(x,y)};e.preventDefault();return;
+ }
+ const [x,y]=coords(e.clientX,e.clientY);
+ if(tool==='pan'||space||e.button===1){gesture={id:e.pointerId,isPan:true,sx:e.clientX,sy:e.clientY,cx:camera.x,cy:camera.y};stage.style.cursor='grabbing';return;}
+ if(tool==='select'){
+  const z=design().layers.find(l=>l.id===was);
+  choose(z?.id||null);if(!z || z.locked)return;
+  gesture={id:e.pointerId,old:copy(design()),target:z.id,dx:x-z.x,dy:y-z.y,sx:e.clientX,sy:e.clientY};
+  e.preventDefault();return;
+ }
+ if(!roomForLayer())return;
+ const old=copy(design()),p=tool==='line'?snapPoint([x,y],flags.snap):[round(x),round(y)];
+ const z=layer(tool,{x:p[0],y:p[1],points:[[0,0],[.01,0]],...brush});
+ design().layers.push(z);selected=z.id;gesture={id:e.pointerId,old,target:z.id,drawing:true,sx:e.clientX,sy:e.clientY};renderBoard();e.preventDefault();
+}
+function ptrMove(e){
+ if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pointers.size>=2){
+  const [gap,x,y]=pair(),r=stage.getBoundingClientRect();
+  camera.z=cap(pinch.z*gap/pinch.gap,.25,6);
+  camera.x=pinch.anchor[0]-(x-r.left-r.width/2)/camera.z;
+  camera.y=pinch.anchor[1]-(y-r.top-r.height/2)/camera.z;renderBoard();return;
+ }
+ const g=gesture;if(!g||g.id!==e.pointerId)return;
+ if(g.isPan){camera.x=g.cx-(e.clientX-g.sx)/camera.z;camera.y=g.cy-(e.clientY-g.sy)/camera.z;renderBoard();return;}
+ if(!g.moved && Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<3)return;
+ g.moved=true;
+ const z=design().layers.find(q=>q.id===g.target);if(!z)return;
+ const [x,y]=coords(e.clientX,e.clientY);
+ if(!g.drawing){
+  const p=placement(x-g.dx,y-g.dy,z.id);z.x=p.x;z.y=p.y;g.magnet=p;
+ }else if(z.type==='line'){
+  const len=Math.hypot(x-z.x,y-z.y),a=Math.round(Math.atan2(y-z.y,x-z.x)/(Math.PI/4))*Math.PI/4;
+  const p=e.shiftKey?[z.x+len*Math.cos(a),z.y+len*Math.sin(a)]:[x,y];
+  const t=snapPoint(p,flags.snap&&!e.shiftKey);z.points[1]=[round(t[0]-z.x),round(t[1]-z.y)];
+ }else{
+  const p=[round(x-z.x),round(y-z.y)],last=z.points[z.points.length-1];
+  if(z.points.length<5000&&Math.hypot(p[0]-last[0],p[1]-last[1])>=1/camera.z)z.points.push(p);
+ }
+ renderBoard();
+}
+function ptrUp(e, cancelled){
+ if(!pointers.has(e.pointerId))return;
+ pointers.delete(e.pointerId);if(pinch){if(!pointers.size)pinch=null;return;}
+ const g=gesture;if(!g||g.id!==e.pointerId)return;
+ gesture=null;setModes();
+ if(cancelled&&g.old){replace(g.old);render();return;}
+ if(g.old){
+  if(!g.moved&&g.drawing&&tool==='line'){replace(g.old);render();return;}
+  if(g.moved||g.drawing)commit(g.old);
+ }else renderBoard();
+}
+stage.addEventListener('pointerdown',ptrDown);
+stage.addEventListener('pointermove',ptrMove);
+stage.addEventListener('pointerup',e=>ptrUp(e,false));
+stage.addEventListener('pointercancel',e=>ptrUp(e,true));
+stage.addEventListener('wheel',e=>{
+ e.preventDefault();
+ if(e.shiftKey&&!e.ctrlKey&&!e.metaKey){camera.x+=e.deltaY/camera.z;renderBoard();}
+ else zoomTo(camera.z*Math.exp(-cap(e.deltaY,-400,400)*.002),e.clientX,e.clientY);
+},{passive:false});
+new ResizeObserver(renderBoard).observe(stage);
+
+const dialog=$('dialog');
+function showDialog(name){$('dialogTitle').textContent=name;$('dialogBody').replaceChildren();if(!dialog.open)dialog.showModal();return $('dialogBody');}
+function closeDialog(){if(dialog.open)dialog.close();}
+function projectsDialog(){
+ const body=showDialog('Projects'), info=html('p','Saved in this browser. Export an editable backup before clearing site data.','muted');
+ body.append(info);
+ for(const d of shelf.designs){
+  const row=html('div',null,'dialogrow');
+  row.append(button(d.name,()=>changeProject(d.id),{className:'grow',pressed:d.id===shelf.active}),button('Rename',()=>projectRename(d),{title:'Rename '+d.name}),button('Copy',()=>{const dup=copy(d);dup.id=uid();dup.name=(dup.name.slice(0,83)+' copy');createProject(dup);},{title:'Duplicate '+d.name}),button('Delete',()=>confirmRemove(d),{className:'danger',title:'Delete '+d.name}));body.append(row);
+ }
+ const actions=html('div',null,'dialogactions');actions.append(button('New design',()=>projectRename(null),{className:'primary'}),button('Import project',()=>$('file').click()));body.append(actions);
+}
+function projectRename(d){
+ const body=showDialog(d?'Rename design':'New design');
+ const form=html('form');const l=html('label','Design name'),i=html('input');i.type='text';i.maxLength=90;i.required=true;i.value=d?.name||'';l.append(i);
+ const a=html('div',null,'dialogactions'), go=html('button',d?'Save name':'Create design','primary');go.type='submit';
+ a.append(go,button('Back',projectsDialog));form.append(l,a);body.append(form);i.focus();i.select();
+ form.addEventListener('submit',e=>{e.preventDefault();const name=i.value.trim();if(!name)return;
+ if(!d){createProject(fresh(name));return;}
+ if(d.id===shelf.active)mutate(()=>d.name=name);else{d.name=name;save();}
+ projectsDialog();
+ });
+}
+function confirmRemove(d){
+ const body=showDialog('Delete this design?');body.append(html('p','“'+d.name+'” and its journal will be removed from this browser.'));
+ const a=html('div',null,'dialogactions');a.append(button('Keep design',projectsDialog,{className:'primary'}),button('Delete design',()=>{
+  const idx=shelf.designs.indexOf(d);if(idx<0)return;shelf.designs.splice(idx,1);trails.delete(d.id);
+  if(!shelf.designs.length)shelf.designs.push(fresh());
+  if(shelf.active===d.id){changeProject(shelf.designs[0].id);projectsDialog();}else{save();projectsDialog();}
+  toast('Design deleted.');
+ },{className:'danger'}));body.append(a);
+}
+function filename(d,extension){return (d.name.replace(/[^\p{L}\p{N} -]+/gu,'').trim().replace(/\s+/g,'-').slice(0,70)||'bindrune')+extension;}
+function download(blob,name){
+ const u=URL.createObjectURL(blob),a=html('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);
+}
+function png(blob,w,h){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),u=URL.createObjectURL(blob);
+  img.onerror=()=>{URL.revokeObjectURL(u);reject(Error('Could not render this drawing as PNG.'));};
+  img.onload=()=>{try{
+   const c=html('canvas'),s=2048/Math.max(w,h);c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+   const ctx=c.getContext('2d');if(!ctx)throw Error('PNG rendering is not supported.');
+   ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?resolve(b):reject(Error('Could not save PNG.')),'image/png');
+  }catch(err){reject(err);}finally{URL.revokeObjectURL(u);}};
+  img.src=u;
+ });
+}
+async function exportAs(kind){
+ try{
+  const d=design();let blob, ext;
+  if(kind==='json'){blob=new Blob([projectJSON(d)],{type:'application/json'});ext='.bindrune.json';}
+  else{
+   const {svg,w,h}=makeSVG(d);blob=new Blob([svg],{type:'image/svg+xml'});ext='.svg';
+   if(kind==='png'){blob=await png(blob,w,h);ext='.png';}
+  }
+  download(blob,filename(d,ext));toast(kind==='json'?'Editable project downloaded.':kind.toUpperCase()+' downloaded.');
+ }catch(e){toast(e.message||'Could not export.');}
+}
+function doOffline(){
+ return download(new Blob(['<!doctype html>\n'+OFFLINE_DOCUMENT.replace('href="./manifest.webmanifest"','href="data:application/manifest+json,%7B%7D"')],{type:'text/html'}),'Bindrune-Studio.html');
+}
+function exportsDialog(){
+ const body=showDialog('Export design');
+ body.append(html('p','SVG and PNG have transparent backgrounds and exclude hidden layers, guides and the journal. The editable project includes all layers and notes.','muted'));
+ const a=html('div',null,'dialogactions'), empty=!design().layers.some(z=>z.visible);
+ a.append(button('Transparent PNG',()=>exportAs('png'),{className:'primary',disabled:empty}),button('Scalable SVG',()=>exportAs('svg'),{disabled:empty}),button('Editable project',()=>exportAs('json')));body.append(a);
+ const b=html('div',null,'dialogactions');b.append(button('Download the offline app',doOffline));body.append(b);
+ if(empty)body.append(html('p','Add or show a layer to enable image exports.','muted'));
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.currentTarget.files[0];e.currentTarget.value='';if(!f)return;
+ try{if(f.size>15000000)throw Error('Project files must be under 15 MB.');const d=readProject(await f.text());if(createProject(d))toast('Editable project imported.');}
+ catch(err){toast(err instanceof SyntaxError?'That file is not valid project JSON.':err.message);}
+});
+$('projects').onclick=projectsDialog;$('exports').onclick=exportsDialog;$('closeDialog').onclick=closeDialog;
+$('search').addEventListener('input',drawPalette);
+$('sample').onclick=()=>{if(createProject(sampleDesign()))phone('workspace');};$('mobileAdd').onclick=()=>phone('library');
+$('layersTab').onclick=()=>setTab('layers');$('journalTab').onclick=()=>setTab('journal');
+$('undo').onclick=()=>unredo(false);$('redo').onclick=()=>unredo(true);
+$('zoomIn').onclick=()=>zoomTo(camera.z*1.25);$('zoomOut').onclick=()=>zoomTo(camera.z/1.25);
+$('zoomReset').onclick=()=>{camera={x:0,y:0,z:1};renderBoard();};$('fit').onclick=fit;
+for(const key of ['grid','snap','align'])$(key).onclick=()=>{flags[key]=!flags[key];setModes();renderBoard();};
+for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
+for(const b of document.querySelectorAll('[data-panel]'))b.onclick=()=>phone(b.dataset.panel);
+for(const key of ['purpose','symbolism','associations']){
+ const i=$(key);let old=null, id=null;
+ i.addEventListener('focus',()=>{old=copy(design());id=shelf.active;});
+ i.addEventListener('input',()=>{design().journal[key]=i.value;queueSave();});
+ i.addEventListener('blur',()=>{if(old&&id===shelf.active&&old.journal[key]!==design().journal[key])commit(old);old=null;});
+}
+addEventListener('keydown',e=>{
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||dialog.open)return;
+ const key=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&(key==='z'||key==='y')){e.preventDefault();unredo(key==='y'||e.shiftKey);return;}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(key===' '&&!e.target.closest?.('button')){e.preventDefault();space=true;setModes();}
+ if('vplh'.includes(key)&&key.length===1)setTool({v:'select',p:'pen',l:'line',h:'pan'}[key]);
+ if(key==='escape'){if(gesture)cancelGesture();else choose(null);}
+ const z=active();if(!z||z.locked)return;
+ if(key==='delete'){e.preventDefault();mutate(()=>{design().layers.splice(design().layers.indexOf(z),1);selected=null;});}
+ const step=e.shiftKey?10:1;
+ const moves={arrowup:[0,-step],arrowdown:[0,step],arrowleft:[-step,0],arrowright:[step,0]};
+ if(moves[key]){e.preventDefault();mutate(()=>{z.x=cap(z.x+moves[key][0],-20000,20000);z.y=cap(z.y+moves[key][1],-20000,20000);});}
+});
+addEventListener('keyup',e=>{if(e.code==='Space'){space=false;setModes();}});
+addEventListener('blur',()=>{space=false;setModes();});
+drawPalette();phone('workspace');setTab('layers');setModes();render();
+if(loadWarning){status('Autosave unavailable',true);toast(loadWarning);}
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+/* Self-contained file regeneration without network or recursive source duplication. */
+
+
+</script>
+</body></html>
