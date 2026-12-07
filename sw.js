@@ -1,4 +1,4 @@
-const CACHE='bindrune-studio-2026-12-05-v1';
+const CACHE='bindrune-studio-2026-12-06-v2';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  const shell=new URL('./',self.registration.scope);
